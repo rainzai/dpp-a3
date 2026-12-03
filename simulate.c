@@ -9,6 +9,8 @@
 
 #include "simulate.h"
 
+#include <mpi.h>
+
 
 /* Add any global variables you may need. */
 
@@ -34,6 +36,16 @@ double *simulate(const int i_max, const int t_max, double *old_array,
     /*
      * Your implementation should go here.
      */
+    int rank, size;
+
+    MPI_Init(NULL, NULL);
+    
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &size);
+
+    printf("hi! from rank %d of %d\n", rank, size);
+
+    MPI_Finalize();
 
     /* You should return a pointer to the array with the final results. */
     return current_array;
