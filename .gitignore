@@ -1,0 +1,8 @@
+*.o
+assign3_1
+
+result.txt
+plot.png
+*.tgz
+
+.DS_Store
